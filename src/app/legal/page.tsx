@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import { lastUpdated, legalDocuments } from "@/data/legal";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Legal — unstudio",
-  description: "Términos y condiciones y aviso de privacidad de unstudio.",
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Legal: términos y condiciones y aviso de privacidad",
+  description:
+    "Términos y condiciones y aviso de privacidad de unstudio: uso del sitio, cotizaciones, propiedad intelectual, tus datos personales, derechos ARCO y cookies.",
+  path: "/legal",
+});
 
 export default function LegalPage() {
   return (

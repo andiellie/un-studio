@@ -150,7 +150,15 @@ function Chapter({ chapter }: { chapter: TimelineChapter }) {
             <Image src={chapter.cover.src} alt={chapter.cover.alt} fill sizes="100vw" className="object-cover" />
           </motion.div>
           <div className="absolute inset-0 bg-black/40" />
-          <div className="absolute inset-0 flex items-center justify-center px-6 pt-16 md:pt-20">
+          <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 px-6 pt-16 md:pt-20">
+            {chapter.cover.project && (
+              <motion.h1
+                style={reduceMotion ? undefined : { opacity: statementOpacity, y: statementY }}
+                className="font-serif text-6xl text-white italic md:text-8xl"
+              >
+                {chapter.cover.project}
+              </motion.h1>
+            )}
             <motion.p
               style={reduceMotion ? undefined : { opacity: statementOpacity, y: statementY }}
               className="max-w-3xl text-center text-2xl tracking-wide text-balance text-white md:text-4xl"

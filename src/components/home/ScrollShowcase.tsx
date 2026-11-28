@@ -13,6 +13,8 @@ import {
 export type ShowcaseImage = { src: string; alt: string };
 
 export type ScrollShowcaseProps = {
+  // Project name, shown as the scene's h1.
+  title: string;
   // Starts covering the screen, then shrinks to a card.
   center: ShowcaseImage;
   // Revealed on the left of the center card.
@@ -48,8 +50,17 @@ function SideCard({
   // Slides in from its own side.
   const x = useTransform(progress, [SHRINK_END, REVEAL_END], [side * 80, 0]);
   return (
-    <motion.figure style={{ opacity, x }} className={`${cardClass} will-change-[transform,opacity]`}>
-      <Image src={image.src} alt={image.alt} fill sizes="(min-width: 768px) 30vw, 60vw" className="object-cover" />
+    <motion.figure
+      style={{ opacity, x }}
+      className={`${cardClass} will-change-[transform,opacity]`}
+    >
+      <Image
+        src={image.src}
+        alt={image.alt}
+        fill
+        sizes="(min-width: 768px) 30vw, 60vw"
+        className="object-cover"
+      />
     </motion.figure>
   );
 }
@@ -57,7 +68,14 @@ function SideCard({
 // Pinned scroll scene: one image zooms out from 1.5x to a card, a card
 // appears on each side, then the row slides left like a scroll-driven carousel.
 // Modeled on the heritage carousel at rimowa.com, written from scratch.
-export default function ScrollShowcase({ center, before, after }: ScrollShowcaseProps) {
+const titleClass = "font-serif text-5xl italic md:text-7xl";
+
+export default function ScrollShowcase({
+  title,
+  center,
+  before,
+  after,
+}: ScrollShowcaseProps) {
   const trackRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const centerRef = useRef<HTMLElement>(null);
@@ -88,21 +106,37 @@ export default function ScrollShowcase({ center, before, after }: ScrollShowcase
     return () => observer.disconnect();
   }, []);
 
-  const { scrollYProgress: p } = useScroll({ target: trackRef, offset: ["start start", "end end"] });
+  const { scrollYProgress: p } = useScroll({
+    target: trackRef,
+    offset: ["start start", "end end"],
+  });
   const scale = useTransform(p, [0, SHRINK_END], [START_SCALE, 1]);
   const x = useTransform(p, [SLIDE_START, 1], [m.start, m.end]);
   // Cards beyond the first on the right stay hidden until the slide starts.
-  const restOpacity = useTransform(p, [SLIDE_START, SLIDE_START + 0.06], [0, 1]);
+  const restOpacity = useTransform(
+    p,
+    [SLIDE_START, SLIDE_START + 0.06],
+    [0, 1],
+  );
 
   if (reduceMotion) {
     return (
-      <div className="flex h-[60svh] gap-4 overflow-x-auto px-4 py-16 sm:px-8">
-        {[before, center, ...after].map((image) => (
-          <figure key={image.src} className={cardClass}>
-            <Image src={image.src} alt={image.alt} fill sizes="60vw" className="object-cover" />
-          </figure>
-        ))}
-      </div>
+      <section className="py-16">
+        <h1 className={`px-4 sm:px-8 ${titleClass}`}>{title}</h1>
+        <div className="mt-8 flex h-[60svh] gap-4 overflow-x-auto px-4 sm:px-8">
+          {[before, center, ...after].map((image) => (
+            <figure key={image.src} className={cardClass}>
+              <Image
+                src={image.src}
+                alt={image.alt}
+                fill
+                sizes="60vw"
+                className="object-cover"
+              />
+            </figure>
+          ))}
+        </div>
+      </section>
     );
   }
 
@@ -115,6 +149,12 @@ export default function ScrollShowcase({ center, before, after }: ScrollShowcase
         ref={stageRef}
         className="sticky top-20 h-[calc(100svh-5rem)] overflow-hidden bg-white"
       >
+        {/* Stays put in the corner while the cards animate underneath. */}
+        <h1
+          className={`pointer-events-none absolute top-6 left-4 z-20 sm:left-8 ${titleClass}`}
+        >
+          {title}
+        </h1>
         <motion.div
           ref={rowRef}
           style={{ x }}
@@ -137,8 +177,18 @@ export default function ScrollShowcase({ center, before, after }: ScrollShowcase
           </motion.figure>
           {firstAfter && <SideCard image={firstAfter} side={1} progress={p} />}
           {restAfter.map((image) => (
-            <motion.figure key={image.src} style={{ opacity: restOpacity }} className={cardClass}>
-              <Image src={image.src} alt={image.alt} fill sizes="(min-width: 768px) 30vw, 60vw" className="object-cover" />
+            <motion.figure
+              key={image.src}
+              style={{ opacity: restOpacity }}
+              className={cardClass}
+            >
+              <Image
+                src={image.src}
+                alt={image.alt}
+                fill
+                sizes="(min-width: 768px) 30vw, 60vw"
+                className="object-cover"
+              />
             </motion.figure>
           ))}
         </motion.div>

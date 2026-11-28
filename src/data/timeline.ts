@@ -22,12 +22,13 @@ export type TimelineChapter = {
   // Title in the black band.
   label: string;
   // Strip background.
-  cover: { src: string; alt: string };
+  // `project` names the project shown in the strip (rendered as its h1).
+  cover: { src: string; alt: string; project?: string };
   statement: string;
   // Optional pinned scroll scene after the statement strip
   // (components/home/ScrollShowcase): the center shrinks from full screen,
   // `before` and the first `after` appear beside it, then the row slides left.
-  showcase?: { center: GridImage; before: GridImage; after: GridImage[] };
+  showcase?: { title: string; center: GridImage; before: GridImage; after: GridImage[] };
   rows: TimelineRow[];
 };
 
@@ -40,9 +41,14 @@ export const timeline: TimelineChapter[] = [
   {
     id: "branding",
     label: "branding y packaging",
-    cover: { src: "/timeline/noa-agave.jpg", alt: "Logotipo de NOA sobre una planta de agave" },
+    cover: {
+      src: "/timeline/noa-agave.jpg",
+      alt: "Logotipo de NOA sobre una planta de agave",
+      project: "NOA",
+    },
     statement: "Marcas que se reconocen antes de leerse.",
     showcase: {
+      title: "Enyog",
       center: { src: "/timeline/enyog-cono.jpg", alt: "Mano sosteniendo un cono de yogurt helado Enyog sobre fondo amarillo" },
       before: { src: "/timeline/enyog-boceto.jpg", alt: "Boceto a lápiz del logotipo y personaje de Enyog" },
       after: [
