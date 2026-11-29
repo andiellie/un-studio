@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { services } from "@/data/services";
+import StampPills from "./StampPills";
 
 export type ServicesProps = Record<string, never>;
 
@@ -12,9 +13,11 @@ export default function Services() {
         {services.map((service, i) => (
           <li
             key={service.id}
-            className="grid gap-6 border-t border-black py-10 sm:grid-cols-[3rem_1fr] lg:grid-cols-[4rem_1fr_1fr] lg:gap-10 lg:py-14"
+            // Number on the left; title, subtitle, description and pills stacked
+            // in one column at every width.
+            className="grid gap-6 border-t border-black py-10 sm:grid-cols-[3rem_1fr] lg:grid-cols-[4rem_1fr] lg:gap-x-10 lg:py-14"
           >
-            <span className="text-sm text-black/40 tabular-nums">0{i + 1}</span>
+            <span className="font-serif text-lg text-black/40 italic tabular-nums">0{i + 1}</span>
 
             <div>
               <h3 className="text-3xl font-medium tracking-tight sm:text-5xl">{service.title}</h3>
@@ -23,15 +26,11 @@ export default function Services() {
               </p>
             </div>
 
-            <div className="flex flex-col gap-6 sm:col-start-2 lg:col-start-auto">
+            {/* Capped width so the description keeps a comfortable line length on wide screens. */}
+            <div className="flex max-w-3xl flex-col gap-6 sm:col-start-2">
               <p className="text-lg leading-relaxed text-black/80">{service.description}</p>
-              <ul className="flex flex-wrap gap-1">
-                {service.includes.map((item) => (
-                  <li key={item} className="rounded-full bg-black/5 px-4 py-2 text-sm font-medium">
-                    {item}
-                  </li>
-                ))}
-              </ul>
+              {/* Offset by service so each list starts on a different color. */}
+              <StampPills items={service.includes} offset={i * 2} />
             </div>
           </li>
         ))}

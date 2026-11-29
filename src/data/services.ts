@@ -20,55 +20,11 @@ export type Service = {
 
 export const services: Service[] = [
   {
-    id: "mobiliario",
-    title: "Mobiliario",
-    subtitle: "Signature Furniture",
-    description:
-      "Piezas hechas a la medida del espacio y de quien lo habita. Diseñamos, prototipamos y producimos con talleres locales, cuidando cada unión y cada acabado.",
-    includes: ["piezas únicas", "series cortas", "proyectos de espacio completo", "prototipado"],
-    questions: [
-      {
-        id: "piezas",
-        label: "¿qué pieza tienes en mente?",
-        type: "multi",
-        options: ["mesa", "silla", "sillón", "librero", "iluminación", "otra"],
-        required: true,
-      },
-      {
-        id: "espacio",
-        label: "¿para qué espacio es?",
-        type: "single",
-        options: ["casa", "oficina", "local comercial", "hotel / restaurante"],
-        required: true,
-      },
-      {
-        id: "escala",
-        label: "¿de qué tamaño es el proyecto?",
-        type: "single",
-        options: ["una pieza única", "algunas piezas", "un espacio completo"],
-        required: true,
-      },
-      {
-        id: "medidas",
-        label: "¿alguna medida o material que ya tengas en mente?",
-        type: "text",
-        placeholder: "ej. mesa de 2 m en madera maciza",
-      },
-      {
-        id: "plazo",
-        label: "¿para cuándo lo necesitas?",
-        type: "single",
-        options: ["sin prisa", "en 1 a 3 meses", "lo antes posible"],
-        required: true,
-      },
-    ],
-  },
-  {
     id: "identidad-de-marca",
     title: "Identidad de marca",
     subtitle: "Brand Experience",
     description:
-      "Marcas que se sienten igual en una taza, en una fachada y en una pantalla. Construimos el sistema completo para que tu negocio se vea como piensa.",
+      "Estamos en contra de marcas que se sienten igual al resto en una taza, en una fachada y en una pantalla. Construimos el sistema completo para que tu negocio se vea fuera de lo común.",
     includes: ["estrategia de marca", "logo y sistema visual", "packaging", "papelería y señalética"],
     questions: [
       {
@@ -105,7 +61,7 @@ export const services: Service[] = [
     title: "Redes y contenido",
     subtitle: "Digital Presence",
     description:
-      "Contenido con intención, no por llenar el feed. Definimos la voz, diseñamos las piezas y acompañamos mes a mes para que tu marca crezca con coherencia.",
+      "Contenido con intención. Definimos la voz, diseñamos las piezas y acompañamos mes a mes para que tu marca crezca con coherencia.",
     includes: ["estrategia de contenido", "dirección de arte", "fotografía y video", "gestión mensual"],
     questions: [
       {
@@ -134,6 +90,50 @@ export const services: Service[] = [
         label: "si ya tienes cuenta, ¿cuál es?",
         type: "text",
         placeholder: "@tumarca",
+      },
+    ],
+  },
+  {
+    id: "mobiliario",
+    title: "Mobiliario",
+    subtitle: "Signature Furniture",
+    description:
+      "Piezas hechas a la medida del espacio y de quien lo habita. Diseñamos, prototipamos y producimos, cuidando cada unión y cada acabado.",
+    includes: ["piezas únicas", "series cortas", "proyectos de espacio completo", "prototipado"],
+    questions: [
+      {
+        id: "piezas",
+        label: "¿qué pieza tienes en mente?",
+        type: "multi",
+        options: ["mesa", "silla", "sillón", "librero", "iluminación", "otra"],
+        required: true,
+      },
+      {
+        id: "espacio",
+        label: "¿para qué espacio es?",
+        type: "single",
+        options: ["casa", "oficina", "local comercial", "hotel / restaurante"],
+        required: true,
+      },
+      {
+        id: "escala",
+        label: "¿de qué tamaño es el proyecto?",
+        type: "single",
+        options: ["una pieza única", "algunas piezas", "un espacio completo"],
+        required: true,
+      },
+      {
+        id: "medidas",
+        label: "¿alguna medida o material que ya tengas en mente?",
+        type: "text",
+        placeholder: "ej. mesa de 2 m en madera maciza",
+      },
+      {
+        id: "plazo",
+        label: "¿para cuándo lo necesitas?",
+        type: "single",
+        options: ["sin prisa", "en 1 a 3 meses", "lo antes posible"],
+        required: true,
       },
     ],
   },

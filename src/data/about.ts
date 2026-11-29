@@ -1,8 +1,3 @@
-export type AboutStat = {
-  value: string;
-  label: string;
-};
-
 export type ProcessStep = {
   title: string;
   description: string;
@@ -12,23 +7,18 @@ export type AboutContent = {
   eyebrow: string;
   // The middle part is set in Instrument Serif italic.
   headline: [string, string, string];
-  story: string[];
-  stats: AboutStat[];
+  // One paragraph; like the headline, the middle part is set in serif italic.
+  story: [string, string, string];
   process: ProcessStep[];
 };
 
 export const about: AboutContent = {
-  eyebrow: "sobre nosotros",
+  eyebrow: "nosotros",
   headline: ["Somos un estudio pequeño con ", "obsesión", " por los detalles."],
   story: [
-    "unstudio es un estudio de diseño basado en Torreón, Coahuila. Desde La Laguna diseñamos mobiliario de autor, identidades de marca, packaging y presencia digital para negocios que quieren verse como piensan.",
-    "Crecer en el desierto te enseña a quedarte con lo esencial: buenos materiales, formas claras y mucho cuidado en cómo se hacen las cosas. Así trabajamos. Pocos proyectos a la vez, para estar en cada decisión, desde el grosor de una madera hasta el tono de un post.",
-    "Trabajamos con marcas de Torreón y de todo México, en persona o a distancia. Si tienes una idea a medias, mejor: nos gusta empezar desde el boceto.",
-  ],
-  // TODO: cifras de ejemplo, reemplazar con las reales de unstudio
-  stats: [
-    { value: "+60", label: "proyectos entregados" },
-    { value: "3", label: "disciplinas bajo un mismo criterio" },
+    "Nacimos siendo el ",
+    "studio multidisciplinario",
+    " basado entre el norte de México y el sur de EUA. Fusionamos formatos físicos y digitales, unimos conceptos y ejecutamos. Con nuestra versatilidad estratégica, entendemos cómo funciona cada área y tomamos las mejores decisiones creativas para hacer sobresalir tu proyecto.",
   ],
   process: [
     {
@@ -40,8 +30,8 @@ export const about: AboutContent = {
       description: "Exploramos caminos, materiales y referencias. Te mostramos pocas opciones, bien pensadas.",
     },
     {
-      title: "Construimos",
-      description: "Producimos con talleres y equipos que conocemos, y revisamos cada detalle antes de entregar.",
+      title: "Producimos",
+      description: "Producimos tus espacios con el mejor equipo y revisamos cada detalle antes y durante la entrega.",
     },
     {
       title: "Acompañamos",

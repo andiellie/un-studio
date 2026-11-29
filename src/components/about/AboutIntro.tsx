@@ -4,6 +4,7 @@ export type AboutIntroProps = Record<string, never>;
 
 export default function AboutIntro() {
   const [before, accent, after] = about.headline;
+  const [storyBefore, storyAccent, storyAfter] = about.story;
 
   return (
     <section className="flex flex-col gap-24 sm:gap-32">
@@ -16,20 +17,11 @@ export default function AboutIntro() {
         </h1>
       </div>
 
-      <div className="grid gap-8 text-lg leading-relaxed text-black/80 md:grid-cols-2 md:gap-16 lg:text-xl">
-        {about.story.map((paragraph) => (
-          <p key={paragraph.slice(0, 24)}>{paragraph}</p>
-        ))}
-      </div>
-
-      <dl className="grid gap-10 border-t border-black pt-10 sm:grid-cols-2">
-        {about.stats.map((stat) => (
-          <div key={stat.label} className="flex flex-col gap-2">
-            <dt className="order-2 text-base text-black/60">{stat.label}</dt>
-            <dd className="order-1 font-serif text-6xl italic sm:text-7xl">{stat.value}</dd>
-          </div>
-        ))}
-      </dl>
+      <p className="max-w-3xl text-lg leading-relaxed text-black/80 lg:text-xl">
+        {storyBefore}
+        <span className="font-serif italic">{storyAccent}</span>
+        {storyAfter}
+      </p>
 
       <div>
         <h2 className="font-serif text-3xl italic sm:text-4xl">Del boceto a la entrega</h2>

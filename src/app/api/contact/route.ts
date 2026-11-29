@@ -1,43 +1,30 @@
 import { z } from "zod";
+import { sendContactEmail } from "@/lib/contact/send";
 import { contactSchema, type ContactResponse } from "@/lib/validations";
 
+const reply = (body: ContactResponse, status = 200) => Response.json(body, { status });
+
+const STATUS_BY_REASON = { "missing-api-key": 500, "provider-error": 502 } as const;
+
+// HTTP only: parse, validate, delegate the email, map the result to a status.
 export async function POST(request: Request) {
   let body: unknown;
   try {
     body = await request.json();
   } catch {
-    return Response.json({ ok: false } satisfies ContactResponse, { status: 400 });
+    return reply({ ok: false }, 400);
   }
 
   const parsed = contactSchema.safeParse(body);
   if (!parsed.success) {
-    return Response.json(
-      { ok: false, errors: z.flattenError(parsed.error).fieldErrors } satisfies ContactResponse,
-      { status: 400 },
-    );
+    return reply({ ok: false, errors: z.flattenError(parsed.error).fieldErrors }, 400);
   }
 
-  const { website, ...data } = parsed.data;
+  const { website, ...submission } = parsed.data;
 
   // Honeypot filled in: it's a bot. Answer ok so it doesn't retry, but drop it.
-  if (website) {
-    return Response.json({ ok: true } satisfies ContactResponse);
-  }
+  if (website) return reply({ ok: true });
 
-  console.log("[contact]", data);
-
-  // Resend: conectar acá para enviar el correo.
-  // 1. npm install resend y agregar RESEND_API_KEY en .env.local
-  // 2. import { Resend } from "resend";
-  //    const resend = new Resend(process.env.RESEND_API_KEY);
-  // 3. const { error } = await resend.emails.send({
-  //      from: "unstudio <hola@tu-dominio.com>",
-  //      to: ["hola@tu-dominio.com"],
-  //      replyTo: data.email,
-  //      subject: `New contact from ${data.name}`,
-  //      text: `${data.message}\n\nServicios: ${data.services.join(", ")}\n\n${JSON.stringify(data.answers, null, 2)}`,
-  //    });
-  // 4. if (error) return Response.json({ ok: false } satisfies ContactResponse, { status: 502 });
-
-  return Response.json({ ok: true } satisfies ContactResponse);
+  const result = await sendContactEmail(submission);
+  return result.sent ? reply({ ok: true }) : reply({ ok: false }, STATUS_BY_REASON[result.reason]);
 }
