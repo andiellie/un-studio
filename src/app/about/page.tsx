@@ -4,9 +4,9 @@ import Services from "@/components/about/Services";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Nosotros: un estudio con obsesión por los detalles",
+  title: "Nosotros: estudio de diseño en Torreón, Coahuila",
   description:
-    "Conoce a unstudio: cómo trabajamos del boceto a la entrega y lo que hacemos en mobiliario de autor, identidad de marca, redes sociales y contenido.",
+    "unstudio es un estudio de diseño en Torreón, Coahuila. Hacemos mobiliario de autor, identidad de marca, packaging y presencia digital, del boceto a la entrega.",
   path: "/about",
 });
 

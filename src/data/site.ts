@@ -26,6 +26,5 @@ export const site: SiteInfo = {
   socials: [
     { label: "Instagram", href: "#" },
     { label: "WhatsApp", href: WHATSAPP_HREF },
-    { label: "TikTok", href: "#" },
   ],
 };

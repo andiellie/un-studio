@@ -34,16 +34,18 @@ export default function Footer() {
       </Link>
 
       <div className="mx-auto min-w-0 max-w-screen-2xl flex-1 px-4 pt-16 sm:px-8 sm:pt-20">
-        {/* Grid: on md+ the socials share the heading's row and span its full
-            height, so their top and bottom line up with the two heading lines. */}
-        <div className="grid gap-x-16 gap-y-10 md:grid-cols-[1fr_auto]">
+        {/* Grid: on lg+ the socials share the heading's row and span its full
+            height, so their top and bottom line up with the two heading lines.
+            Below lg they stack under the heading: next to the vertical logo,
+            a 768px tablet has no room for both in one row (it overflowed). */}
+        <div className="grid min-w-0 gap-x-16 gap-y-10 lg:grid-cols-[1fr_auto]">
           <h2 className="text-4xl leading-[1.05] font-medium tracking-tight sm:text-6xl lg:text-7xl">
             {site.tagline[0]}
             <br />
             {site.tagline[1]}
           </h2>
 
-          <ul className="order-last flex flex-col gap-1 text-lg tracking-tight sm:text-xl md:order-none md:col-start-2 md:row-start-1 md:min-w-48 md:justify-between md:py-[0.35em] lg:text-2xl">
+          <ul className="order-last flex flex-col gap-1 text-lg tracking-tight sm:text-xl lg:order-none lg:col-start-2 lg:row-start-1 lg:min-w-48 lg:justify-between lg:py-[0.35em] lg:text-2xl">
             {site.socials.map((social) => (
               <li key={social.label}>
                 <a
@@ -58,7 +60,7 @@ export default function Footer() {
             ))}
           </ul>
 
-          <div className="flex flex-wrap gap-3 md:col-span-2">
+          <div className="flex flex-wrap gap-3 lg:col-span-2">
             <Link href={site.bookingHref} className={pillClass}>
               Empieza tu proyecto
               <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-1">

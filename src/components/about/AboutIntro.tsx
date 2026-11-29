@@ -22,7 +22,7 @@ export default function AboutIntro() {
         ))}
       </div>
 
-      <dl className="grid gap-10 border-t border-black pt-10 sm:grid-cols-3">
+      <dl className="grid gap-10 border-t border-black pt-10 sm:grid-cols-2">
         {about.stats.map((stat) => (
           <div key={stat.label} className="flex flex-col gap-2">
             <dt className="order-2 text-base text-black/60">{stat.label}</dt>
