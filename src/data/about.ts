@@ -14,7 +14,8 @@ export type AboutContent = {
 
 export const about: AboutContent = {
   eyebrow: "nosotros",
-  headline: ["Somos un estudio pequeño con ", "obsesión", " por los detalles."],
+  // "\n" breaks the line.
+  headline: ["noesunstudio más.\nSomos un equipo con una ", "obsesión", " por los detalles."],
   story: [
     "Nacimos siendo el ",
     "studio multidisciplinario",
