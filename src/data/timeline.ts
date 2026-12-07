@@ -8,6 +8,8 @@ export type TimelineImage = {
 };
 
 export type TimelineRow = {
+  // Starts a new project: its name is shown as an h1 above the row.
+  project?: string;
   // Narrow column: optional small image, caption and paragraph.
   small?: TimelineImage;
   text: string;
@@ -53,21 +55,7 @@ export const timeline: TimelineChapter[] = [
       ],
     },
     rows: [
-      {
-        small: {
-          src: "/timeline/noa-paleta.jpg",
-          alt: "Paleta de color y aplicaciones del logotipo NOA",
-          caption: "NOA, sistema de identidad",
-          ratio: "16/9",
-        },
-        text: "Empezamos por entender qué tiene que sentir la gente al ver tu marca. De ahí salen el nombre, el símbolo, la paleta y las reglas que la mantienen igual en cada lugar donde aparece.",
-        large: {
-          src: "/timeline/cardenche-cactus.jpg",
-          alt: "Empaque Cardenche entre nopales en el desierto",
-          caption: "Cardenche, empaque",
-          ratio: "4/5",
-        },
-      },
+      // Enyog continues after its showcase: the cup served in store.
       {
         flip: true,
         text: "El empaque es la primera vez que alguien toca tu marca. Lo diseñamos para que se vea bien en el anaquel, en la mano y en la foto que alguien sube después.",
@@ -76,6 +64,33 @@ export const timeline: TimelineChapter[] = [
           alt: "Vaso de yogurt helado Enyog servido en tienda",
           caption: "Enyog, punto de venta",
           ratio: "3/4",
+        },
+      },
+      {
+        project: "NOA",
+        small: {
+          src: "/timeline/noa-paleta.jpg",
+          alt: "Paleta de color y aplicaciones del logotipo NOA",
+          caption: "NOA, sistema de identidad",
+          ratio: "16/9",
+        },
+        text: "Empezamos por entender qué tiene que sentir la gente al ver tu marca. De ahí salen el nombre, el símbolo, la paleta y las reglas que la mantienen igual en cada lugar donde aparece.",
+        large: {
+          src: "/timeline/noa-agave.jpg",
+          alt: "Logotipo de NOA sobre una planta de agave",
+          caption: "NOA, identidad en el desierto",
+          ratio: "4/5",
+        },
+      },
+      {
+        project: "Cardenche",
+        flip: true,
+        text: "Un empaque de tela pensado para el paisaje de donde viene: colores del desierto y una forma que se reconoce entre los nopales.",
+        large: {
+          src: "/timeline/cardenche-cactus.jpg",
+          alt: "Empaque Cardenche entre nopales en el desierto",
+          caption: "Cardenche, empaque",
+          ratio: "4/5",
         },
       },
     ],

@@ -79,15 +79,21 @@ function Row({ row }: { row: TimelineRow }) {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "start 25%"] });
   const scaleX = useTransform(scrollYProgress, [0, 1], [0, 1]);
 
+  // Tablet (md): text 5 of 12 columns and image 7, so the text isn't squeezed.
+  // Laptop and up (lg): the staggered editorial layout, 4 and 5 columns.
   const textCol = row.flip
-    ? "md:col-span-4 md:col-start-8 md:row-start-1"
-    : "md:col-span-4 md:col-start-2";
+    ? "md:col-span-5 md:col-start-8 md:row-start-1 lg:col-span-4 lg:col-start-8"
+    : "md:col-span-5 md:col-start-1 lg:col-span-4 lg:col-start-2";
   const imageCol = row.flip
-    ? "md:col-span-5 md:col-start-2 md:row-start-1"
-    : "md:col-span-5 md:col-start-7";
+    ? "md:col-span-7 md:col-start-1 md:row-start-1 lg:col-span-5 lg:col-start-2"
+    : "md:col-span-7 md:col-start-6 lg:col-span-5 lg:col-start-7";
 
   return (
     <div ref={ref} className="relative px-4 py-16 sm:px-8 md:py-24">
+      {/* A row that starts a project shows its name, like the Enyog showcase. */}
+      {row.project && (
+        <h1 className="mb-10 font-serif text-5xl italic md:mb-14 md:text-7xl">{row.project}</h1>
+      )}
       <motion.div
         aria-hidden="true"
         style={{ scaleX: reduceMotion ? 1 : scaleX }}
@@ -113,47 +119,50 @@ function Row({ row }: { row: TimelineRow }) {
   );
 }
 
-function Chapter({ chapter }: { chapter: TimelineChapter }) {
+// Full-screen chapter opener: 100% viewport width and height, title block
+// centered vertically. The black opens left to right tied to scroll (always in
+// step with the scroll position); the title words rise and the tagline fades up.
+function ChapterBand({ chapter }: { chapter: TimelineChapter }) {
+  const ref = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
+  // 0 when the band's top enters at the bottom of the screen, 1 when it
+  // reaches 40% from the top.
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "start 40%"] });
+  const clipPath = useTransform(scrollYProgress, [0, 1], ["inset(0 100% 0 0)", "inset(0 0% 0 0)"]);
+
+  return (
+    <div
+      ref={ref}
+      className="relative isolate left-1/2 flex min-h-svh w-screen -translate-x-1/2 items-center px-4 py-16 text-white sm:px-8"
+    >
+      <motion.div
+        aria-hidden="true"
+        style={reduceMotion ? undefined : { clipPath }}
+        className="absolute inset-0 -z-10 bg-black"
+      />
+      <div className="relative mx-auto w-full max-w-screen-2xl">
+        <MaskedText
+          id={`chapter-${chapter.id}`}
+          text={chapter.label}
+          delay={0.1}
+          className="text-5xl leading-[1.05] font-medium tracking-tight text-balance sm:text-7xl lg:text-8xl"
+        />
+        {chapter.tagline && (
+          <FadeUp delay={0.5}>
+            <p className="mt-4 max-w-xl font-serif text-lg text-white/70 italic md:mt-6 md:text-2xl">
+              {chapter.tagline}
+            </p>
+          </FadeUp>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function Chapter({ chapter }: { chapter: TimelineChapter }) {
   return (
     <article aria-labelledby={`chapter-${chapter.id}`}>
-      {/* Band: full viewport width (breaks out of the page's max width). As it
-          scrolls in, the black opens left to right, the title words rise and
-          the tagline fades up. */}
-      <motion.div
-        // The observer sits on the band itself: a fully clipped element never
-        // reports as intersecting, so the black layer follows via variants.
-        initial="hidden"
-        whileInView="shown"
-        viewport={{ once: true, amount: 0.3 }}
-        // Full viewport width and height; the title block sits centered vertically.
-        className="relative isolate left-1/2 flex min-h-svh w-screen -translate-x-1/2 items-center px-4 py-16 text-white sm:px-8"
-      >
-        <motion.div
-          aria-hidden="true"
-          variants={{
-            hidden: reduceMotion ? { opacity: 0 } : { clipPath: "inset(0 100% 0 0)" },
-            shown: reduceMotion ? { opacity: 1 } : { clipPath: "inset(0 0% 0 0)" },
-          }}
-          transition={{ duration: 0.9, ease: [0.65, 0, 0.35, 1] }}
-          className="absolute inset-0 -z-10 bg-black"
-        />
-        <div className="relative mx-auto w-full max-w-screen-2xl">
-          <MaskedText
-            id={`chapter-${chapter.id}`}
-            text={chapter.label}
-            delay={0.35}
-            className="text-5xl leading-[1.05] font-medium tracking-tight sm:text-7xl lg:text-8xl"
-          />
-          {chapter.tagline && (
-            <FadeUp delay={0.75}>
-              <p className="mt-4 font-serif text-lg text-white/70 italic md:mt-6 md:text-2xl">
-                {chapter.tagline}
-              </p>
-            </FadeUp>
-          )}
-        </div>
-      </motion.div>
+      <ChapterBand chapter={chapter} />
 
       {chapter.showcase && <ScrollShowcase {...chapter.showcase} />}
 
