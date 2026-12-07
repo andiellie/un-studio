@@ -21,11 +21,9 @@ export type TimelineChapter = {
   id: string;
   // Title in the black band.
   label: string;
-  // Strip background.
-  // `project` names the project shown in the strip (rendered as its h1).
-  cover: { src: string; alt: string; project?: string };
-  statement: string;
-  // Optional pinned scroll scene after the statement strip
+  // Optional line under the title, inside the band.
+  tagline?: string;
+  // Optional pinned scroll scene right after the band
   // (components/home/ScrollShowcase): the center shrinks from full screen,
   // `before` and the first `after` appear beside it, then the row slides left.
   showcase?: { title: string; center: GridImage; before: GridImage; after: GridImage[] };
@@ -41,12 +39,7 @@ export const timeline: TimelineChapter[] = [
   {
     id: "branding",
     label: "branding y packaging",
-    cover: {
-      src: "/timeline/noa-agave.jpg",
-      alt: "Logotipo de NOA sobre una planta de agave",
-      project: "NOA",
-    },
-    statement: "Marcas que se reconocen antes de leerse.",
+    tagline: "Marcas que se reconocen antes de leerse.",
     showcase: {
       title: "Enyog",
       center: { src: "/timeline/enyog-cono.jpg", alt: "Mano sosteniendo un cono de yogurt helado Enyog sobre fondo amarillo" },
@@ -90,8 +83,7 @@ export const timeline: TimelineChapter[] = [
   {
     id: "mobiliario",
     label: "mobiliario de autor",
-    cover: { src: "/timeline/olive-librero.jpg", alt: "Render del librero Olive con arcos y sillón" },
-    statement: "Piezas pensadas a mano, hechas para quedarse.",
+    tagline: "Piezas pensadas a mano, hechas para quedarse.",
     rows: [
       {
         small: {
@@ -123,8 +115,7 @@ export const timeline: TimelineChapter[] = [
   {
     id: "presencia",
     label: "presencia digital",
-    cover: { src: "/timeline/epio-tienda.jpg", alt: "Fachada de la tienda Epio de noche" },
-    statement: "La misma marca en la calle, en la pantalla y en tu feed.",
+    tagline: "La misma marca en la calle, en la pantalla y en tu feed.",
     rows: [
       {
         small: {

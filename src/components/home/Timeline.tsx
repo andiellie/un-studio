@@ -15,6 +15,7 @@ import {
   type TimelineRow,
 } from "@/data/timeline";
 import ScrollShowcase from "./ScrollShowcase";
+import { FadeUp, MaskedText } from "@/components/motion/Reveal";
 
 export type TimelineProps = Record<string, never>;
 
@@ -93,7 +94,10 @@ function Row({ row }: { row: TimelineRow }) {
         className="absolute inset-x-0 top-0 h-px origin-left bg-black"
       />
       <div className="grid grid-cols-1 gap-y-12 md:grid-cols-12 md:gap-x-8">
-        <div className={`flex flex-col gap-6 ${textCol}`}>
+        {/* Sticky from md up: the text stays under the header and travels down
+            beside the large image until the row ends. self-start keeps the grid
+            from stretching it, which would leave it no room to move. */}
+        <div className={`flex flex-col gap-6 md:sticky md:top-28 md:self-start ${textCol}`}>
           {row.small && (
             <ParallaxImage image={row.small} sizes="(min-width: 768px) 30vw, 100vw" />
           )}
@@ -110,64 +114,46 @@ function Row({ row }: { row: TimelineRow }) {
 }
 
 function Chapter({ chapter }: { chapter: TimelineChapter }) {
-  const introRef = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
-
-  // From the band entering the screen to it pinning under the header.
-  const { scrollYProgress: enter } = useScroll({
-    target: introRef,
-    offset: ["start end", "start start"],
-  });
-  // While the band is pinned and the strip slides up beneath it.
-  const { scrollYProgress: pinned } = useScroll({
-    target: introRef,
-    offset: ["start start", "end start"],
-  });
-  const stripY = useTransform(pinned, [0, 1], ["-10%", "10%"]);
-  const statementOpacity = useTransform(enter, [0.6, 1], [0, 1]);
-  const statementY = useTransform(enter, [0.6, 1], [40, 0]);
-
   return (
     <article aria-labelledby={`chapter-${chapter.id}`}>
-      <div ref={introRef} className="relative">
-        {/* Band: a plain black title bar that pins under the header while the
-            strip below scrolls up under it. */}
-        <div className={`sticky ${PIN_TOP} z-20 bg-black px-4 py-5 text-white sm:px-8 md:py-6`}>
-          <h2
+      {/* Band: full viewport width (breaks out of the page's max width). As it
+          scrolls in, the black opens left to right, the title words rise and
+          the tagline fades up. */}
+      <motion.div
+        // The observer sits on the band itself: a fully clipped element never
+        // reports as intersecting, so the black layer follows via variants.
+        initial="hidden"
+        whileInView="shown"
+        viewport={{ once: true, amount: 0.3 }}
+        // Full viewport width and height; the title block sits centered vertically.
+        className="relative isolate left-1/2 flex min-h-svh w-screen -translate-x-1/2 items-center px-4 py-16 text-white sm:px-8"
+      >
+        <motion.div
+          aria-hidden="true"
+          variants={{
+            hidden: reduceMotion ? { opacity: 0 } : { clipPath: "inset(0 100% 0 0)" },
+            shown: reduceMotion ? { opacity: 1 } : { clipPath: "inset(0 0% 0 0)" },
+          }}
+          transition={{ duration: 0.9, ease: [0.65, 0, 0.35, 1] }}
+          className="absolute inset-0 -z-10 bg-black"
+        />
+        <div className="relative mx-auto w-full max-w-screen-2xl">
+          <MaskedText
             id={`chapter-${chapter.id}`}
-            className="text-2xl font-medium tracking-tight md:text-4xl"
-          >
-            {chapter.label}
-          </h2>
+            text={chapter.label}
+            delay={0.35}
+            className="text-5xl leading-[1.05] font-medium tracking-tight sm:text-7xl lg:text-8xl"
+          />
+          {chapter.tagline && (
+            <FadeUp delay={0.75}>
+              <p className="mt-4 font-serif text-lg text-white/70 italic md:mt-6 md:text-2xl">
+                {chapter.tagline}
+              </p>
+            </FadeUp>
+          )}
         </div>
-
-        {/* Strip: cover image with the chapter statement. */}
-        <div className="relative h-[55vh] overflow-hidden md:h-[80vh]">
-          <motion.div
-            style={reduceMotion ? undefined : { y: stripY }}
-            className="absolute inset-x-0 -inset-y-[10%]"
-          >
-            <Image src={chapter.cover.src} alt={chapter.cover.alt} fill sizes="100vw" className="object-cover" />
-          </motion.div>
-          <div className="absolute inset-0 bg-black/40" />
-          <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 px-6 pt-16 md:pt-20">
-            {chapter.cover.project && (
-              <motion.h1
-                style={reduceMotion ? undefined : { opacity: statementOpacity, y: statementY }}
-                className="font-serif text-6xl text-white italic md:text-8xl"
-              >
-                {chapter.cover.project}
-              </motion.h1>
-            )}
-            <motion.p
-              style={reduceMotion ? undefined : { opacity: statementOpacity, y: statementY }}
-              className="max-w-3xl text-center text-2xl tracking-wide text-balance text-white md:text-4xl"
-            >
-              {chapter.statement}
-            </motion.p>
-          </div>
-        </div>
-      </div>
+      </motion.div>
 
       {chapter.showcase && <ScrollShowcase {...chapter.showcase} />}
 

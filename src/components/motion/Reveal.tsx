@@ -22,6 +22,7 @@ function triggerProps(trigger: Trigger) {
 export type TextSegment = { text: string; className?: string };
 
 export type MaskedTextProps = {
+  id?: string;
   as?: "h1" | "h2" | "p";
   // Plain string, or segments so part of the line can be styled (e.g. italic).
   text: string | TextSegment[];
@@ -32,6 +33,7 @@ export type MaskedTextProps = {
 
 // A heading whose words rise one by one from below their own line.
 export function MaskedText({
+  id,
   as = "h2",
   text,
   className = "",
@@ -78,6 +80,7 @@ export function MaskedText({
 
   return (
     <Tag
+      id={id}
       aria-label={label}
       variants={container}
       {...triggerProps(trigger)}

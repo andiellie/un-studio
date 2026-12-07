@@ -62,7 +62,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} h-full scroll-smooth antialiased`}
       data-scroll-behavior="smooth"
     >
-      <body className="min-h-full flex flex-col">
+      <body className="min-h-full flex flex-col overflow-x-clip">
         <Header />
         <SectionNav />
         <main className="mx-auto min-h-[150vh] w-full max-w-screen-2xl flex-1 px-4 py-24 sm:px-8 sm:py-32">{children}</main>
