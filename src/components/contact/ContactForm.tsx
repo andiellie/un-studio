@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
-import { services, type Service, type ServiceQuestion } from "@/data/services";
+import { isQuestionShown, services, type Service, type ServiceQuestion } from "@/data/services";
 import {
   contactSchema,
   validateServiceAnswers,
@@ -45,7 +45,7 @@ const pillClass = (selected: boolean, shape = "rounded-full") =>
   }`;
 
 export const primaryButtonClass =
-  "rounded-full bg-black px-10 py-4 text-base font-medium tracking-tight text-white transition-colors duration-200 hover:bg-[#FFE600] hover:text-black disabled:cursor-wait disabled:opacity-60";
+  "rounded-full border-2 border-black bg-white px-10 py-4 text-base font-medium tracking-tight text-black transition-colors duration-200 hover:bg-black hover:text-white active:bg-black active:text-white disabled:cursor-wait disabled:opacity-60";
 
 function FieldError({ id, message }: { id: string; message?: string }) {
   if (!message) return null;
@@ -360,7 +360,9 @@ export default function ContactForm() {
                         {step.service.subtitle}
                       </span>
                     </h2>
-                    {step.service.questions.map((question) => (
+                    {step.service.questions
+                      .filter((question) => isQuestionShown(question, answers[step.service.id]))
+                      .map((question) => (
                       <QuestionField
                         key={question.id}
                         question={question}
@@ -452,9 +454,6 @@ export default function ContactForm() {
             </AnimatePresence>
 
             <div className="mt-12 flex flex-wrap items-center gap-6">
-              <button type="submit" disabled={sending} className={primaryButtonClass}>
-                {isLastStep ? (sending ? "enviando…" : "enviar") : "siguiente"}
-              </button>
               {stepIndex > 0 && (
                 <button
                   type="button"
@@ -465,6 +464,9 @@ export default function ContactForm() {
                   ← atrás
                 </button>
               )}
+              <button type="submit" disabled={sending} className={primaryButtonClass}>
+                {isLastStep ? (sending ? "enviando…" : "enviar") : "siguiente"}
+              </button>
             </div>
             {isLastStep && (
               <p className="mt-6 text-sm text-black/50">

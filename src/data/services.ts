@@ -7,7 +7,21 @@ export type ServiceQuestion = {
   options?: string[];
   required?: boolean;
   placeholder?: string;
+  // Only asked when another question in the same service has this answer.
+  showIf?: { question: string; equals: string };
 };
+
+// Whether a question applies, given the answers so far for its service.
+export function isQuestionShown(
+  question: ServiceQuestion,
+  answers: Record<string, string | string[]> = {},
+): boolean {
+  if (!question.showIf) return true;
+  const value = answers[question.showIf.question];
+  return Array.isArray(value)
+    ? value.includes(question.showIf.equals)
+    : value === question.showIf.equals;
+}
 
 export type Service = {
   id: string;
@@ -37,15 +51,30 @@ export const services: Service[] = [
       {
         id: "rubro",
         label: "¿a qué se dedica?",
-        type: "text",
-        placeholder: "ej. cafetería de especialidad en la Roma",
+        type: "single",
+        options: [
+          "alimenticio",
+          "moda y estilo de vida",
+          "editorial y cultura",
+          "corporativo",
+          "comercial",
+          "otro",
+        ],
         required: true,
+      },
+      {
+        id: "rubro-otro",
+        label: "¿cuál?",
+        type: "text",
+        placeholder: "ej. estudio de arquitectura",
+        required: true,
+        showIf: { question: "rubro", equals: "otro" },
       },
       {
         id: "entregables",
         label: "¿qué necesitas?",
         type: "multi",
-        options: ["logo", "paleta y tipografías", "manual de marca", "packaging", "papelería", "señalética"],
+        options: ["estrategia", "diseño de piezas / producto", "fotografía y video / reels"],
         required: true,
       },
       {
@@ -75,7 +104,7 @@ export const services: Service[] = [
         id: "alcance",
         label: "¿qué buscas?",
         type: "multi",
-        options: ["estrategia", "diseño de piezas", "fotografía", "video / reels", "gestión mensual"],
+        options: ["estrategia", "diseño de piezas", "fotografía", "video / reels"],
         required: true,
       },
       {

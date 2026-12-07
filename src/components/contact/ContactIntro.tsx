@@ -6,7 +6,6 @@ import { site } from "@/data/site";
 import { ArrowIcon } from "@/components/layout/Header";
 import ContactForm, {
   labelClass,
-  primaryButtonClass,
   stepHeadingClass,
   textLinkClass,
 } from "./ContactForm";
@@ -113,16 +112,25 @@ export default function ContactIntro() {
           </div>
 
           <motion.div variants={item} className="mt-12 flex flex-wrap items-center gap-6">
-            <button type="button" onClick={start} className={primaryButtonClass}>
-              empieza tu proyecto
+            {/* Text link: underlines and shows an arrow on hover. */}
+            <button
+              type="button"
+              onClick={start}
+              className={`${textLinkClass} group inline-flex items-center gap-1.5`}
+            >
+              Lleno el formulario
+              <ArrowIcon className="size-4 -translate-x-1 translate-y-1 opacity-0 transition-[opacity,translate] duration-200 group-hover:translate-x-0 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 motion-reduce:translate-x-0 motion-reduce:translate-y-0" />
             </button>
             <a
               href={site.whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className={`${textLinkClass} group inline-flex items-center gap-1.5`}
+              // The visible text drops "WhatsApp"; screen readers still hear it.
+              aria-label="Te escribo por WhatsApp"
+              // Filled black pill; on hover it empties to a black outline.
+              className="group inline-flex items-center gap-1.5 rounded-full border-2 border-black bg-black px-6 py-3 text-base font-medium tracking-tight text-white transition-colors duration-200 hover:bg-white hover:text-black focus-visible:bg-white focus-visible:text-black"
             >
-              o escríbenos por WhatsApp
+              Te escribo
               {/* Corner arrow slides in on hover/focus (external link cue). */}
               <ArrowIcon className="size-4 -translate-x-1 translate-y-1 opacity-0 transition-[opacity,translate] duration-200 group-hover:translate-x-0 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 motion-reduce:translate-x-0 motion-reduce:translate-y-0" />
             </a>

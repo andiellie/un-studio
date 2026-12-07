@@ -72,7 +72,7 @@ function WindowCard({
       // Hover grow uses the CSS `scale` property (Tailwind v4), separate from the
       // `transform` framer-motion writes for the entrance, so the two never clash
       // and the card shrinks back right away without replaying the entrance delay.
-      className={`absolute flex flex-col overflow-hidden rounded-xl bg-[#e4e3e6] shadow-[0_10px_30px_-12px_rgba(0,0,0,0.25)] transition-[scale] duration-300 ease-out select-none hover:scale-110 motion-reduce:hover:scale-100 md:rounded-2xl ${className}`}
+      className={`absolute flex flex-col overflow-hidden rounded-xl bg-[#ececec] shadow-[0_10px_30px_-12px_rgba(0,0,0,0.25)] transition-[scale] duration-300 ease-out select-none hover:scale-110 motion-reduce:hover:scale-100 md:rounded-2xl ${className}`}
     >
       <figcaption className="shrink-0 px-3 py-1.5 text-[10px] font-semibold tracking-tight md:text-xs">
         {card.title}
@@ -160,9 +160,17 @@ export default function Hero() {
           transition={{ duration: 0.6, delay: 0.4 }}
           className="mt-8 max-w-2xl text-lg leading-snug tracking-tight text-balance sm:text-2xl 2xl:text-3xl"
         >
-          unstudio es un estudio creativo de mobiliario, identidad de marca y presencia digital.
-          <br />
-          <TextSelection text="Diseñamos con criterio." delay={revealEnd} />
+          No es un studio, es EL estudio.
+        </motion.p>
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.6, delay: 0.6 }}
+          className="mt-4 max-w-xl text-base leading-snug tracking-tight text-balance sm:text-lg 2xl:text-xl"
+        >
+          Diseñamos sin fórmulas ni atajos: ideas audaces, formas inesperadas y{" "}
+          <TextSelection text="piezas con personalidad" delay={revealEnd} /> que no pasan
+          desapercibidas.
         </motion.p>
       </div>
     </section>

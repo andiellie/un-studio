@@ -123,13 +123,22 @@ export default function Header() {
           <Link
             href={contactItem.href}
             onClick={() => setOpen(false)}
-            className="group hidden items-center sm:flex"
+            // Same arrow-fill button as the "escríbenos" CTA, inverted for the
+            // black header: the black circle grows to fill the white pill.
+            className="group relative isolate hidden h-12 items-center overflow-hidden rounded-full border-2 border-white bg-white pr-14 pl-5 text-lg font-medium tracking-tight capitalize text-white sm:inline-flex"
           >
-            <span className="rounded-full border-2 border-white px-5 py-2 text-lg font-medium tracking-tight capitalize transition-colors duration-200 group-hover:bg-white group-hover:text-black">
+            <span
+              aria-hidden="true"
+              className="absolute top-1 right-1 bottom-1 w-9 rounded-full bg-black transition-[width,top,right,bottom] duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] group-hover:top-0 group-hover:right-0 group-hover:bottom-0 group-hover:w-full group-focus-visible:top-0 group-focus-visible:right-0 group-focus-visible:bottom-0 group-focus-visible:w-full motion-reduce:transition-none"
+            />
+            <span className="relative mix-blend-difference group-hover:font-normal group-focus-visible:font-normal">
               {contactItem.label}
             </span>
-            <span className="-ml-0.5 grid size-12 place-items-center rounded-full border-2 border-white transition-colors duration-200 group-hover:bg-white group-hover:text-black">
-              <ArrowIcon className="size-5 transition-transform duration-200 group-hover:rotate-45" />
+            <span
+              aria-hidden="true"
+              className="absolute top-1 right-1 bottom-1 grid w-9 place-items-center text-white"
+            >
+              <ArrowIcon className="size-4 rotate-45" />
             </span>
           </Link>
 

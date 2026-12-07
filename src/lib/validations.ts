@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { services, type Service } from "@/data/services";
+import { isQuestionShown, services, type Service } from "@/data/services";
 
 const serviceIds = new Set(services.map((service) => service.id));
 
@@ -19,6 +19,8 @@ export function validateServiceAnswers(
   const errors: Record<string, string> = {};
 
   for (const question of service.questions) {
+    // A hidden follow-up (e.g. "¿cuál?" without "otro") is never required.
+    if (!isQuestionShown(question, answers)) continue;
     const value = answers[question.id];
     const values = Array.isArray(value) ? value : value ? [value] : [];
 
