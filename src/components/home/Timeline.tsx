@@ -90,9 +90,18 @@ function Row({ row }: { row: TimelineRow }) {
 
   return (
     <div ref={ref} className="relative px-4 py-16 sm:px-8 md:py-24">
-      {/* A row that starts a project shows its name, like the Enyog showcase. */}
+      {/* A row that starts a project shows its name in the Enyog style. From md
+          up it stays pinned in a corner while the row scrolls by, on the image
+          side (right for NOA, left when the row is flipped) so it never covers
+          the sticky text. h-0 keeps it from taking space in the layout. */}
       {row.project && (
-        <h1 className="mb-10 font-serif text-5xl italic md:mb-14 md:text-7xl">{row.project}</h1>
+        <div
+          className={`mb-10 md:pointer-events-none md:sticky md:top-24 md:z-10 md:mb-0 md:flex md:h-0 ${
+            row.flip ? "md:justify-start" : "md:justify-end"
+          }`}
+        >
+          <h1 className="font-serif text-5xl italic md:text-7xl">{row.project}</h1>
+        </div>
       )}
       <motion.div
         aria-hidden="true"
